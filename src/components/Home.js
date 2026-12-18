@@ -135,7 +135,7 @@ export default function Home() {
           }}
         />
         <div className="px-4 py-20 max-w-5xl mx-auto relative z-40">
-          <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t("ประวัติการศึกษา")} sub={t("จากประถมสู่สายวิทย์–เทคโนโลยี")} />
+          <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t("ประวัติการศึกษา")} />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 py-10">
             {education.map((e) => (
               <div key={e.level} className={`p-6 md:p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
