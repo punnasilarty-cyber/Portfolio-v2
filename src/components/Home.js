@@ -138,18 +138,20 @@ export default function Home() {
           <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t("ประวัติการศึกษา")} sub={t("จากประถมสู่สายวิทย์–เทคโนโลยี")} />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 py-10">
             {education.map((e) => (
-              <div key={e.level} className={`p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
-                <div className="flex items-center justify-between">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={e.logo} alt={`${t("ตรา")} ${t(e.school)}`} className="h-16 w-16 object-contain" loading="lazy" />
-                  {e.current && <span className="text-xs rounded-full px-3 py-1 bg-cyan-500/10 text-cyan-400">{t("ปัจจุบัน")}</span>}
+              <div key={e.level} className={`p-6 md:p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-lg font-bold text-yellow-400">{t(e.level)}</h3>
+                  {e.current && <span className="text-xs rounded-full px-3 py-1 bg-green-700 text-white">{t("ปัจจุบัน")}</span>}
                 </div>
-                <p className="mt-6 text-sm text-neutral-500">{years(e.period)}</p>
-                <h3 className="text-lg font-semibold text-white py-1">{t(e.level)}</h3>
-                <a href={e.website} target="_blank" rel="noreferrer noopener" className="text-sm text-neutral-300 hover:text-white">{t(e.school)}</a>
-                {e.program && <p className="text-sm text-neutral-400 mt-1">{t(e.program)}</p>}
-                {e.why && <p className="text-sm text-neutral-400 mt-1">{t("เหตุผลที่เลือก")}: {t(e.why)}</p>}
-                <p className="text-xs text-neutral-500 mt-auto pt-6 italic">“{e.motto}”</p>
+                <p className="text-sm text-neutral-400">{years(e.period)}</p>
+                <span className="mx-auto mt-6 grid h-40 w-40 place-items-center overflow-hidden rounded-full border-2 border-yellow-400 bg-white shadow-[0_0_24px_rgba(250,204,21,0.35)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={e.logo} alt={`${t("ตรา")} ${t(e.school)}`} className="h-[7.5rem] w-[7.5rem] object-contain" loading="lazy" />
+                </span>
+                <a href={e.website} target="_blank" rel="noreferrer noopener" className="mt-5 text-2xl font-bold text-center text-white text-balance hover:text-yellow-200">{t(e.school)}</a>
+                {e.program && <p className="text-sm text-center text-neutral-300 mt-2">{t(e.program)}</p>}
+                {e.why && <p className="text-sm text-center text-neutral-400 mt-1">{t("เหตุผลที่เลือก")}: {t(e.why)}</p>}
+                <p className="text-sm text-center text-neutral-300 mt-auto pt-5">“{e.motto}”</p>
               </div>
             ))}
           </div>
