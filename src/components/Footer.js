@@ -3,6 +3,7 @@
 import { useLang } from "./Lang";
 import { oldSite } from "../portfolio";
 import { useSite, asset } from "./Site";
+import { CalmToggle } from "./Motion";
 
 const linkCls =
   "transition-colors hover:text-black text-muted dark:text-muted-dark dark:hover:text-neutral-400 text-xs sm:text-sm";
@@ -27,6 +28,7 @@ export default function Footer() {
             </div>
             <div className="text-xs sm:text-sm">{t("© 2026 ปุณณศิลป์ นามวัฒน์")}</div>
             <div className="mt-2 text-xs sm:text-sm">{t("นักเรียน ม.4 โรงเรียนสุรวิทยาคาร")}</div>
+            <CalmToggle />
           </div>
           <div className="grid grid-cols-3 items-start gap-4 sm:gap-6 md:gap-10">
             {cols.map(([title, links]) => (

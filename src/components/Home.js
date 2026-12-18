@@ -32,7 +32,7 @@ function SectionHead({ icon, title, sub }) {
   return (
     <>
       <IconTile>{icon}</IconTile>
-      <h2 className={`max-w-5xl mx-auto text-center tracking-tight ${gradText} text-3xl md:text-5xl md:leading-tight pt-4 font-bold`}>
+      <h2 className={`mo-head max-w-5xl mx-auto text-center tracking-tight ${gradText} text-3xl md:text-5xl md:leading-tight pt-4 font-bold`}>
         <span style={balance}>{title}</span>
       </h2>
       {sub && (
@@ -73,7 +73,7 @@ function Shot({ src, alt, ratio }) {
   );
 }
 
-const btn = "group hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer relative z-10 border text-white text-sm transition font-medium duration-200 rounded-md px-4 py-2 flex items-center justify-center gap-2";
+const btn = "mo-btn group hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer relative z-10 border text-white text-sm transition font-medium duration-200 rounded-md px-4 py-2 flex items-center justify-center gap-2";
 const btnMain = `${btn} bg-secondary hover:bg-secondary/90 border-secondary shadow-[0px_1px_0px_0px_#FFFFFF60_inset]`;
 const btnGhost = `${btn} bg-neutral-800 hover:bg-neutral-900 border-transparent shadow-[0px_1px_0px_0px_#FFFFFF20_inset]`;
 
@@ -81,20 +81,20 @@ export default function Home() {
   const { t, years } = useLang();
   const { profile, contacts, education, works, reports, survey, learning } = useSite();
   return (
-    <div className="relative overflow-hidden">
+    <div className="relative overflow-clip">
       {lights}
       {/* Hero */}
-      <div className="header flex flex-col pt-20 md:pt-40 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center">
-          <p className="text-neutral-400 text-sm md:text-base tracking-widest relative z-10">PORTFOLIO</p>
+      <div className="header flex flex-col relative overflow-clip">
+        <div className="relative isolate overflow-clip pt-28 md:pt-40">
+        <div className="mo-sink max-w-7xl mx-auto px-4 flex flex-col items-center justify-center">
+          <p className="text-cyan-300 text-2xl md:text-4xl font-bold tracking-[0.3em] pl-[0.3em] relative z-10">PORTFOLIO</p>
           <h1 className={`tracking-tight ${gradText} text-4xl md:text-6xl lg:text-8xl font-semibold max-w-6xl mx-auto text-center relative z-10 py-6`}>
             <span style={balance}>{profile.name.toUpperCase()}</span>
           </h1>
-          <h2 className="text-2xl md:text-3xl font-bold text-white text-center relative z-10">{profile.thaiName}</h2>
-          <p className="my-4 font-normal text-center text-base md:text-xl text-zinc-300 max-w-3xl mx-auto relative z-10">
+          <p className="mo-in [animation-delay:0.15s] my-4 font-normal text-center text-base md:text-xl text-zinc-300 max-w-3xl mx-auto relative z-10">
             <span style={balance}>{t(profile.intro)}</span>
           </p>
-          <div className="flex flex-wrap items-center gap-4 justify-center my-10 relative z-10">
+          <div className="mo-in [animation-delay:0.3s] flex flex-wrap items-center gap-4 justify-center my-10 relative z-10">
             <a className={`${btnMain} !text-lg`} href="#works">
               <span>{t("ดูผลงาน")}</span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="text-white group-hover:translate-x-1 h-3 w-3 mt-0.5 transition-transform duration-200" aria-hidden="true">
@@ -103,6 +103,8 @@ export default function Home() {
             </a>
             <a className={`${btnGhost} !text-lg`} href="#contact">{t("ติดต่อ")}</a>
           </div>
+        </div>
+
         </div>
 
         {/* About, in the tilted frame the original used for its hero */}
@@ -138,7 +140,7 @@ export default function Home() {
           <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t("ประวัติการศึกษา")} />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 py-10">
             {education.map((e) => (
-              <div key={e.level} className={`p-6 md:p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
+              <div key={e.level} className="mo-card flex flex-col"><div className={`flex-1 p-6 md:p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-yellow-400">{t(e.level)}</h3>
                   {e.current && <span className="text-xs rounded-full px-3 py-1 bg-green-700 text-white">{t("ปัจจุบัน")}</span>}
@@ -152,9 +154,20 @@ export default function Home() {
                 {e.program && <p className="text-sm text-center text-neutral-300 mt-2">{t(e.program)}</p>}
                 {e.why && <p className="text-sm text-center text-neutral-400 mt-1">{t("เหตุผลที่เลือก")}: {t(e.why)}</p>}
                 <p className="text-sm text-center text-neutral-300 mt-auto pt-5">“{e.motto}”</p>
-              </div>
+              </div></div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* decoration only: the same names are headings below */}
+      <div aria-hidden="true" className="mo-band text-2xl md:text-4xl font-bold text-neutral-700">
+        <div className="mo-track">
+          {[0, 1].map((half) => (
+            <span key={half} className="!pr-0 flex">
+              {["ประวัติการศึกษา", "การสื่อสารและการนำเสนอ (IS2)", "เส้นทางการเรียนรู้", "ติดต่อ"].map((s) => <span key={s}>{t(s)} ✦</span>)}
+            </span>
+          ))}
         </div>
       </div>
 
@@ -186,7 +199,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-10">
             {reports.map((r) => (
-              <div key={r.title} className="p-6 rounded-xl glass">
+              <div key={r.title} className="mo-card"><div className="h-full p-6 rounded-xl glass">
                 <IconFileText className="h-6 w-6 text-cyan-500" />
                 <h3 className="text-lg font-semibold text-white pt-3">{t(r.title)}</h3>
                 <p className="text-sm text-neutral-400">{t(r.summary)}</p>
@@ -195,7 +208,7 @@ export default function Home() {
                   <a className={btnGhost} href={r.pdf} download>PDF <IconDownload className="h-4 w-4" /></a>
                   <a className={btnGhost} href={r.docx} download>Word <IconDownload className="h-4 w-4" /></a>
                 </div>
-              </div>
+              </div></div>
             ))}
           </div>
         </div>
@@ -227,14 +240,14 @@ export default function Home() {
         <SectionHead icon={<IconRoute className="h-6 w-6 text-cyan-500" />} title={t("เส้นทางการเรียนรู้")} sub={`${t("สิ่งที่สนใจ")}: ${t(learning.interests)}`} />
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 py-12">
           {learning.skills.map((s, i) => (
-            <div key={s.name} className={`px-6 py-6 rounded-lg relative overflow-hidden ${i === 3 ? "bg-radial-[at_30%_0%] from-neutral-900 to-neutral-950" : "glass"}`}>
+            <div key={s.name} className="mo-card flex flex-col"><div className={`flex-1 px-6 py-6 rounded-lg relative overflow-hidden ${i === 3 ? "bg-radial-[at_30%_0%] from-neutral-900 to-neutral-950" : "glass"}`}>
               {i === 3 && <span className="meteor top-0 block" />}
               <h3 className="text-lg font-semibold text-white">{t(s.name)}</h3>
               <div className="flex gap-2 items-start mt-4">
                 <IconCheck className="h-4 w-4 text-neutral-300 mt-0.5 shrink-0" />
                 <p className="text-sm text-neutral-400">{t(s.proof)}</p>
               </div>
-            </div>
+            </div></div>
           ))}
         </div>
         <p className="text-center text-neutral-300 max-w-2xl mx-auto px-4">
