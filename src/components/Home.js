@@ -84,7 +84,7 @@ export default function Home() {
     <div className="relative overflow-clip">
       {lights}
       {/* Hero */}
-      <div className="header flex flex-col relative overflow-clip">
+      <div id="top" className="header flex flex-col relative overflow-clip">
         <div className="relative isolate overflow-clip pt-28 md:pt-40">
         <div className="mo-sink max-w-7xl mx-auto px-4 flex flex-col items-center justify-center">
           <p className="text-cyan-300 text-2xl md:text-4xl font-bold tracking-[0.3em] pl-[0.3em] relative z-10">PORTFOLIO</p>
@@ -127,7 +127,7 @@ export default function Home() {
       </div>
 
       {/* Education */}
-      <div className="relative z-20 md:my-20" style={{ "--top": "rgba(97,106,115,.12)", "--bottom": "transparent", "--conic-size": "600px" }}>
+      <div id="education" className="relative z-20 md:my-20 scroll-mt-20" style={{ "--top": "rgba(97,106,115,.12)", "--bottom": "transparent", "--conic-size": "600px" }}>
         <div
           className="w-full h-[var(--conic-size)] mb-[calc(-1*var(--conic-size))] pointer-events-none select-none relative z-0 after:content-[''] after:absolute after:inset-0 after:bg-linear-to-b after:from-transparent after:to-[var(--charcoal)]"
           style={{
@@ -215,7 +215,7 @@ export default function Home() {
       </div>
 
       {/* Survey */}
-      <div className="relative py-20">
+      <div id="survey" className="relative py-20 scroll-mt-20">
         {lights}
         <div className="max-w-3xl mx-auto px-4">
           <SectionHead icon={<IconChartBar className="h-6 w-6 text-cyan-500" />} title={t(survey.title)} sub={t(survey.note)} />
@@ -236,7 +236,7 @@ export default function Home() {
       </div>
 
       {/* Learning route */}
-      <div className="py-20 sm:py-32">
+      <div id="learning" className="py-20 sm:py-32 scroll-mt-20">
         <SectionHead icon={<IconRoute className="h-6 w-6 text-cyan-500" />} title={t("เส้นทางการเรียนรู้")} sub={`${t("สิ่งที่สนใจ")}: ${t(learning.interests)}`} />
         <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 py-12">
           {learning.skills.map((s, i) => (

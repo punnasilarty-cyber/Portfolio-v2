@@ -7,6 +7,49 @@ import { useLang } from "./Lang";
 // As there, it plays even where the system asks for less motion; the footer checkbox stops it.
 const calm = () => !!document.documentElement.dataset.calm;
 
+export const SECTIONS = [
+  ["top", "หน้าแรก"], ["education", "ประวัติการศึกษา"], ["works", "ผลงาน"],
+  ["survey", "ผลแบบสอบถาม"], ["learning", "เส้นทางการเรียนรู้"], ["contact", "ติดต่อ"],
+];
+
+/** id of the section being read: the last one whose top has passed the middle of the screen */
+export function useSection() {
+  const [now, setNow] = useState("top");
+  useEffect(() => {
+    const read = () => {
+      const end = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let at = "top";
+      for (const [id] of SECTIONS) {
+        const el = document.getElementById(id);
+        if (el && (end || el.getBoundingClientRect().top < window.innerHeight * 0.45)) at = id;
+      }
+      setNow(at);
+    };
+    read();
+    window.addEventListener("scroll", read, { passive: true });
+    return () => window.removeEventListener("scroll", read);
+  }, []);
+  return now;
+}
+
+function Dots() {
+  const { t } = useLang();
+  const now = useSection();
+  const [here, setHere] = useState(false);
+  useEffect(() => setHere(!!document.getElementById("education")), []);
+  if (!here) return null;
+  return (
+    <nav aria-label={t("ตำแหน่งในหน้า")} className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-1">
+      {SECTIONS.map(([id, name]) => (
+        <a key={id} href={`#${id}`} aria-label={t(name)} aria-current={now === id ? "true" : undefined} className="group relative grid size-5 place-items-center">
+          <span className={`rounded-full transition-all duration-300 ${now === id ? "h-4 w-2 bg-cyan-300" : "size-2 bg-neutral-600 group-hover:bg-neutral-300"}`} />
+          <span className="pointer-events-none absolute right-6 whitespace-nowrap rounded bg-neutral-900 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">{t(name)}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 /** progress bar, cards that tilt under the mouse, buttons that lean to it, and back-to-top */
 export default function Motion() {
   const { t } = useLang();
@@ -49,6 +92,7 @@ export default function Motion() {
   return (
     <>
       <div aria-hidden="true" className="mo-progress" />
+      <Dots />
       {down && (
         <button type="button" aria-label={t("กลับขึ้นบนสุด")} onClick={() => window.scrollTo({ top: 0, behavior: calm() ? "instant" : "smooth" })}
           className="fixed right-4 bottom-20 lg:bottom-6 z-40 grid size-11 place-items-center rounded-full border border-white/15 bg-neutral-950/80 text-white hover:bg-neutral-800">

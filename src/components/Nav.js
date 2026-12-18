@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { IconHome, IconPhoto, IconMail } from "@tabler/icons-react";
 import { useLang } from "./Lang";
 import { asset } from "./Site";
+import { useSection, SECTIONS } from "./Motion";
 
 const links = [
   ["หน้าแรก", "", IconHome],
@@ -14,6 +15,10 @@ const links = [
 export default function Nav() {
   const { t, lang, toggle } = useLang();
   // the big name is on screen at the top: show the small one only once it has scrolled away
+  const section = useSection();
+  // the menu item that covers the section on screen
+  const at = SECTIONS.findIndex(([id]) => id === section);
+  const current = links.findLast(([, h]) => SECTIONS.findIndex(([id]) => id === (h.slice(1) || "top")) <= at)?.[1];
   const [past, setPast] = useState(false);
   useEffect(() => {
     const read = () => setPast(window.scrollY > 250);
@@ -30,7 +35,7 @@ export default function Nav() {
           </a>
           <div className="hidden lg:flex items-center gap-1.5">
             {links.map(([label, h]) => (
-              <a key={h} href={asset(h)} className="text-sm px-4 py-2 rounded-md text-white hover:bg-neutral-800 transition">{t(label)}</a>
+              <a key={h} href={asset(h)} aria-current={h === current ? "true" : undefined} className={`text-sm px-4 py-2 rounded-md transition ${h === current ? "bg-neutral-800 text-cyan-300" : "text-white hover:bg-neutral-800"}`}>{t(label)}</a>
             ))}
           </div>
           <button type="button" onClick={toggle} aria-label={lang === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"} className="lg:ml-auto grid h-9 min-w-9 px-2 place-items-center rounded-full border border-white/10 bg-white/5 text-xs font-bold text-zinc-200 hover:bg-white/10">
@@ -42,7 +47,7 @@ export default function Nav() {
         <ul className="grid grid-cols-3 px-1 py-1.5">
           {links.map(([label, h, Icon]) => (
             <li key={h}>
-              <a href={asset(h)} className="flex flex-col items-center gap-0.5 py-1.5 text-zinc-300 active:scale-95">
+              <a href={asset(h)} aria-current={h === current ? "true" : undefined} className={`flex flex-col items-center gap-0.5 py-1.5 active:scale-95 ${h === current ? "text-cyan-300" : "text-zinc-400"}`}>
                 <Icon className="size-5" />
                 <span className="text-[10px] font-medium">{t(label)}</span>
               </a>
