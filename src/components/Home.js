@@ -3,6 +3,8 @@
 import { IconSchool, IconPhoto, IconChartBar, IconRoute, IconMail, IconCheck, IconFileText, IconDownload } from "@tabler/icons-react";
 import Reveal from "./Reveal";
 import Viewer from "./Viewer";
+import CopyButton from "./CopyButton";
+import { SHOW_SURVEY } from "./Motion";
 import { useLang } from "./Lang";
 import { oldSite } from "../portfolio";
 import { useSite } from "./Site";
@@ -190,7 +192,7 @@ export default function Home() {
                 <p className="text-base text-neutral-400 max-w-sm mt-3">{t(w.summary)}</p>
               </Reveal>
               <Reveal from={-200} className="col-span-1 lg:col-span-2">
-                <Viewer title={t(w.title)} pages={[w.image]} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(w.title)}`}>
+                <Viewer swipe start={i} title={t(w.title)} titles={works.map((x) => t(x.title))} pages={works.map((x) => x.image)} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(w.title)}`}>
                   <Shot src={w.image} alt={t(w.title)} ratio={w.ratio} />
                 </Viewer>
               </Reveal>
@@ -214,8 +216,8 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Survey */}
-      <div id="survey" className="relative py-20 scroll-mt-20">
+      {/* Survey: hidden for now, set SHOW_SURVEY in Motion.js to bring it back */}
+      {SHOW_SURVEY && <div id="survey" className="relative py-20 scroll-mt-20">
         {lights}
         <div className="max-w-3xl mx-auto px-4">
           <SectionHead icon={<IconChartBar className="h-6 w-6 text-cyan-500" />} title={t(survey.title)} sub={t(survey.note)} />
@@ -233,7 +235,7 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Learning route */}
       <div id="learning" className="py-20 sm:py-32 scroll-mt-20">
@@ -266,10 +268,16 @@ export default function Home() {
                 <p className="text-white font-medium break-all mt-1">{c.value}</p>
               </>
             );
-            return c.href ? (
-              <a key={c.name} href={c.href} target="_blank" rel="noreferrer noopener" className="glass rounded-xl p-5 hover:-translate-y-0.5 transition">{body}</a>
-            ) : (
-              <div key={c.name} className="glass rounded-xl p-5">{body}</div>
+            const copyable = c.value.includes("@") || c.name === "Discord";
+            return (
+              <div key={c.name} className="glass rounded-xl p-5 flex flex-col items-start">
+                {c.href ? (
+                  <a href={c.href} target="_blank" rel="noreferrer noopener" className="relative z-10 block w-full hover:underline underline-offset-4">{body}</a>
+                ) : (
+                  <div>{body}</div>
+                )}
+                {copyable && <CopyButton value={c.value} />}
+              </div>
             );
           })}
         </div>

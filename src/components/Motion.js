@@ -7,10 +7,13 @@ import { useLang } from "./Lang";
 // As there, it plays even where the system asks for less motion; the footer checkbox stops it.
 const calm = () => !!document.documentElement.dataset.calm;
 
+/** the survey chart is hidden for now; true brings it back */
+export const SHOW_SURVEY = false;
+
 export const SECTIONS = [
   ["top", "หน้าแรก"], ["education", "ประวัติการศึกษา"], ["works", "ผลงาน"],
   ["survey", "ผลแบบสอบถาม"], ["learning", "เส้นทางการเรียนรู้"], ["contact", "ติดต่อ"],
-];
+].filter(([id]) => SHOW_SURVEY || id !== "survey");
 
 /** id of the section being read: the last one whose top has passed the middle of the screen */
 export function useSection() {
