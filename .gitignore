@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+# ของร้าน Xenon ที่ซ่อนไว้ (เก็บในเครื่อง ไม่ขึ้น GitHub)
+_backup/
+src/app/_*/
+src/components/Faq.js
+src/components/HeroFrame.js
+src/components/PageShell.js
+src/components/Reviews.js
+src/components/Toast.js
+src/components/TopupForm.js

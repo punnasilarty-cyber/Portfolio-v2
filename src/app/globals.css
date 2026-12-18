@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-100.woff2) format("woff2"); font-display: swap; font-weight: 100; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-400.woff2) format("woff2"); font-display: swap; font-weight: 400; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-700.woff2) format("woff2"); font-display: swap; font-weight: 700; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-800.woff2) format("woff2"); font-display: swap; font-weight: 800; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-900.woff2) format("woff2"); font-display: swap; font-weight: 900; font-style: normal; }
+@font-face { font-family: "lineSeedSansTH Fallback"; src: local("Arial"); ascent-override: 107.72%; descent-override: 41.43%; line-gap-override: 0%; size-adjust: 106.2%; }
+
+@theme {
+  --default-font-family: lineSeedSansTH, "lineSeedSansTH Fallback", system-ui, sans-serif;
+  --font-sans: lineSeedSansTH, "lineSeedSansTH Fallback", system-ui, sans-serif;
+  --color-charcoal: #08090a;
+  --color-secondary: #6366f1;
+  --color-muted: #a2a1a1;
+  --color-primary: #18181b;
+  --animate-marquee: marquee 25.92s linear infinite;
+  --animate-meteor: meteor 3s linear 1s infinite;
+}
+
+:root { --charcoal: #08090a; color-scheme: dark; }
+
+html, body { height: 100%; }
+body { background: #08090a; color: #fafafa; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes meteor {
+  0% { transform: translateX(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateX(260px); opacity: 0; }
+}
+
+.meteor { position: absolute; border-radius: 9999px; width: 0.1rem; height: 0.1rem; box-shadow: 0 0 0 1px #ffffff10; animation: meteor 3s linear 1s infinite; }
+.meteor::before { content: ""; position: absolute; top: 50%; transform: translateY(-50%); right: 100%; width: 134px; height: 1px; background: linear-gradient(90deg, transparent, #6366f1); }
+
+.glass { border: 1px solid rgba(255,255,255,0.10); background: rgba(40,40,40,0.30); box-shadow: 2px 4px 16px 0 rgba(248,248,248,0.06) inset; }
+
+.reveal { transition: opacity .7s ease-out, transform .7s ease-out; }
+.reveal[data-hidden="true"] { opacity: 0; }
+
+.marquee-track { display: flex; flex-shrink: 0; min-width: 100%; animation: marquee 25.92s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .meteor { animation: none; }
+}
