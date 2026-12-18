@@ -2,6 +2,7 @@ import "./globals.css";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import LangProvider from "../components/Lang";
+import SiteProvider from "../components/Site";
 
 export const metadata = {
   title: "ปุณณศิลป์ นามวัฒน์ — Portfolio",
@@ -12,6 +13,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="th" className="dark h-full">
       <body className="bg-charcoal antialiased h-full w-full">
+        <SiteProvider>
         <LangProvider>
         <div className="flex flex-col min-h-screen pb-[calc(5rem+env(safe-area-inset-bottom))] lg:pb-0">
           <Nav />
@@ -19,6 +21,7 @@ export default function RootLayout({ children }) {
           <Footer />
         </div>
         </LangProvider>
+        </SiteProvider>
       </body>
     </html>
   );

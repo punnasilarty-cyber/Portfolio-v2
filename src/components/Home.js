@@ -4,7 +4,8 @@ import { IconSchool, IconPhoto, IconChartBar, IconRoute, IconMail, IconCheck, Ic
 import Reveal from "./Reveal";
 import Viewer from "./Viewer";
 import { useLang } from "./Lang";
-import { profile, contacts, education, works, reports, survey, learning, oldSite } from "../portfolio";
+import { oldSite } from "../portfolio";
+import { useSite } from "./Site";
 
 const gradText = "bg-clip-text text-transparent bg-linear-to-b from-neutral-800 via-white to-white";
 const balance = { display: "inline-block", verticalAlign: "top", textWrap: "balance" };
@@ -78,6 +79,7 @@ const btnGhost = `${btn} bg-neutral-800 hover:bg-neutral-900 border-transparent 
 
 export default function Home() {
   const { t, years } = useLang();
+  const { profile, contacts, education, works, reports, survey, learning } = useSite();
   return (
     <div className="relative overflow-hidden">
       {lights}

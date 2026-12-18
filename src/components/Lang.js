@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import EN from "../en.json";
+import { useSite } from "./Site";
 
-// Thai text is the key: anything without an entry in en.json stays Thai.
+// Thai text is the key: anything without an English entry stays Thai.
 const Ctx = createContext(null);
 export const useLang = () => useContext(Ctx);
 
@@ -18,6 +18,7 @@ export default function LangProvider({ children }) {
     setLang(next);
     try { localStorage.setItem("lang", next); } catch {}
   };
+  const EN = useSite().en;
   const en = lang === "en";
   const t = (s) => (en && EN[s]) || s;
   // พ.ศ. to ค.ศ. for English

@@ -1,26 +1,27 @@
 "use client";
 
 import { useLang } from "./Lang";
-import { contacts, oldSite } from "../portfolio";
+import { oldSite } from "../portfolio";
+import { useSite, asset } from "./Site";
 
 const linkCls =
   "transition-colors hover:text-black text-muted dark:text-muted-dark dark:hover:text-neutral-400 text-xs sm:text-sm";
 
-const cols = [
-  ["หน้า", [["หน้าแรก", "./"], ["ผลงาน", "./#works"], ["ติดต่อ", "./#contact"]]],
-  ["ติดต่อ", contacts.map((c) => [c.name, c.href || "./#contact"])],
-  ["เว็บเดิม", [["พอร์ตฉบับเต็ม", oldSite]]],
-];
-
 export default function Footer() {
   const { t } = useLang();
+  const { contacts } = useSite();
+  const cols = [
+    ["หน้า", [["หน้าแรก", asset()], ["ผลงาน", asset("#works")], ["ติดต่อ", asset("#contact")]]],
+    ["ติดต่อ", contacts.map((c) => [c.name, c.href || asset("#contact")])],
+    ["เว็บเดิม", [["พอร์ตฉบับเต็ม", oldSite], ["แก้ไขเว็บ", asset("edit/")]]],
+  ];
   return (
     <div className="relative">
       <div className="relative border-t border-neutral-900 bg-primary px-4 pt-10 pb-12 sm:px-6 sm:pt-12 sm:pb-14 md:px-8 md:pt-14 md:pb-16">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 text-sm text-neutral-500 dark:text-neutral-400 sm:flex-row sm:justify-between sm:gap-10">
           <div>
             <div className="mb-4 flex">
-              <a className="font-normal flex space-x-2 items-center text-sm mr-4 text-black px-2 py-1 relative z-20" href="./">
+              <a className="font-normal flex space-x-2 items-center text-sm mr-4 text-black px-2 py-1 relative z-20" href={asset()}>
                 <span className="text-white font-bold">Punnasin</span>
               </a>
             </div>
