@@ -8,8 +8,8 @@ const linkCls =
   "transition-colors hover:text-black text-muted dark:text-muted-dark dark:hover:text-neutral-400 text-xs sm:text-sm";
 
 const cols = [
-  ["หน้า", [["หน้าแรก", "/"], ["ผลงาน", "/#works"], ["ติดต่อ", "/#contact"]]],
-  ["ติดต่อ", contacts.map((c) => [c.name, c.href || "/#contact"])],
+  ["หน้า", [["หน้าแรก", "./"], ["ผลงาน", "./#works"], ["ติดต่อ", "./#contact"]]],
+  ["ติดต่อ", contacts.map((c) => [c.name, c.href || "./#contact"])],
   ["เว็บเดิม", [["พอร์ตฉบับเต็ม", oldSite]]],
 ];
 
@@ -21,7 +21,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-7xl flex-col gap-8 text-sm text-neutral-500 dark:text-neutral-400 sm:flex-row sm:justify-between sm:gap-10">
           <div>
             <div className="mb-4 flex">
-              <a className="font-normal flex space-x-2 items-center text-sm mr-4 text-black px-2 py-1 relative z-20" href="/">
+              <a className="font-normal flex space-x-2 items-center text-sm mr-4 text-black px-2 py-1 relative z-20" href="./">
                 <Logo />
                 <span className="text-white font-bold">Punnasin</span>
               </a>

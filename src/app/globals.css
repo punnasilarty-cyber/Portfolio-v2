@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-100.woff2) format("woff2"); font-display: swap; font-weight: 100; font-style: normal; }
-@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-400.woff2) format("woff2"); font-display: swap; font-weight: 400; font-style: normal; }
-@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-700.woff2) format("woff2"); font-display: swap; font-weight: 700; font-style: normal; }
-@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-800.woff2) format("woff2"); font-display: swap; font-weight: 800; font-style: normal; }
-@font-face { font-family: lineSeedSansTH; src: url(/fonts/lineseed-900.woff2) format("woff2"); font-display: swap; font-weight: 900; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(./fonts/lineseed-100.woff2) format("woff2"); font-display: swap; font-weight: 100; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(./fonts/lineseed-400.woff2) format("woff2"); font-display: swap; font-weight: 400; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(./fonts/lineseed-700.woff2) format("woff2"); font-display: swap; font-weight: 700; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(./fonts/lineseed-800.woff2) format("woff2"); font-display: swap; font-weight: 800; font-style: normal; }
+@font-face { font-family: lineSeedSansTH; src: url(./fonts/lineseed-900.woff2) format("woff2"); font-display: swap; font-weight: 900; font-style: normal; }
 @font-face { font-family: "lineSeedSansTH Fallback"; src: local("Arial"); ascent-override: 107.72%; descent-override: 41.43%; line-gap-override: 0%; size-adjust: 106.2%; }
 
 @theme {
