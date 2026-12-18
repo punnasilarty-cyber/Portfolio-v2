@@ -1,6 +1,5 @@
 "use client";
 
-import Logo from "./Logo";
 import { useLang } from "./Lang";
 import { contacts, oldSite } from "../portfolio";
 
@@ -22,7 +21,6 @@ export default function Footer() {
           <div>
             <div className="mb-4 flex">
               <a className="font-normal flex space-x-2 items-center text-sm mr-4 text-black px-2 py-1 relative z-20" href="./">
-                <Logo />
                 <span className="text-white font-bold">Punnasin</span>
               </a>
             </div>

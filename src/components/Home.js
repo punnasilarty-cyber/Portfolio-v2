@@ -43,6 +43,16 @@ function SectionHead({ icon, title, sub }) {
   );
 }
 
+// A short light running round the frame; -2px puts it on the middle of the 4px border.
+function BorderLight() {
+  const rect = { width: "100%", height: "100%", rx: 28, fill: "none", stroke: "#6366f1", pathLength: 100, strokeDasharray: "10 90", strokeLinecap: "round" };
+  return (
+    <svg aria-hidden="true" className="border-light absolute z-40 pointer-events-none overflow-visible" style={{ top: -2, left: -2, width: "calc(100% + 4px)", height: "calc(100% + 4px)" }}>
+      <rect {...rect} strokeWidth="1" />
+    </svg>
+  );
+}
+
 const lights = (
   <div className="absolute top-0 left-0 w-screen h-screen z-40 pointer-events-none">
     <div className="absolute top-0 left-0" style={{ transform: "translateY(-350px) rotate(-45deg)", width: 560, height: 1380, background: "radial-gradient(68.54% 68.72% at 55.02% 31.46%, hsla(0,0%,85%,.08) 0, hsla(0,0%,55%,.02) 50%, hsla(0,0%,45%,0) 80%)" }} />
@@ -100,7 +110,7 @@ export default function Home() {
               className="max-w-5xl z-40 mx-auto w-full border-4 border-neutral-900 p-2 bg-charcoal rounded-[30px] relative"
               style={{ boxShadow: "rgba(0,0,0,0.29) 0px 9px 20px, rgba(0,0,0,0.26) 0px 37px 37px, rgba(0,0,0,0.15) 0px 84px 50px", transform: "rotateX(12deg)" }}
             >
-              <span className="meteor absolute z-40 -top-1 block" />
+              <BorderLight />
               <div className="glass rounded-[24px] p-6 md:p-12 space-y-4">
                 <h3 className="text-xl md:text-2xl font-bold text-white">{t("เกี่ยวกับฉัน")}</h3>
                 {profile.about.map((p) => (

@@ -1,7 +1,6 @@
 "use client";
 
 import { IconHome, IconPhoto, IconMail } from "@tabler/icons-react";
-import Logo from "./Logo";
 import { useLang } from "./Lang";
 
 const links = [
@@ -17,7 +16,6 @@ export default function Nav() {
       <nav aria-label="Main" className="max-w-7xl fixed top-4 mx-auto inset-x-0 z-50 w-[95%]">
         <div className="flex items-center justify-between lg:justify-start gap-4 rounded-md px-4 py-3 bg-neutral-950/70 backdrop-blur-md">
           <a className="flex space-x-2 items-center text-sm px-2 py-1" href="./">
-            <Logo />
             <span className="text-white font-bold">Punnasin</span>
           </a>
           <div className="hidden lg:flex items-center gap-1.5">
