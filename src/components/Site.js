@@ -8,7 +8,7 @@ import EN from "../en.json";
 // shortcut: the page shows the built-in text for a moment before saved edits arrive; build them in if that flash bothers.
 export const defaults = {
   profile: P.profile, contacts: P.contacts, education: P.education, works: P.works,
-  reports: P.reports, survey: P.survey, learning: P.learning, en: EN,
+  reports: P.reports, survey: P.survey, learning: P.learning, certificates: P.certificates, activities: P.activities, en: EN,
 };
 
 const BASE = process.env.BASE_PATH || "";

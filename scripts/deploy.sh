@@ -17,6 +17,6 @@ git config user.name punnasilarty-cyber
 git config user.email 356074325+punnasilarty-cyber@users.noreply.github.com
 git config core.autocrlf false
 git add -A
-git commit -q -m "Publish site" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" || { echo "nothing changed"; exit 0; }
+git commit -q -m "Publish site" -m "Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>" || { echo "nothing changed"; exit 0; }
 git push -q origin gh-pages
 echo published

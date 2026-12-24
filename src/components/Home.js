@@ -1,10 +1,10 @@
 "use client";
 
-import { IconSchool, IconPhoto, IconChartBar, IconRoute, IconMail, IconCheck, IconFileText, IconDownload } from "@tabler/icons-react";
+import { IconCertificate, IconSchool, IconPhoto, IconChartBar, IconRoute, IconMail, IconCheck, IconFileText, IconDownload } from "@tabler/icons-react";
 import Reveal from "./Reveal";
 import Viewer from "./Viewer";
 import CopyButton from "./CopyButton";
-import { SHOW_SURVEY } from "./Motion";
+import { SHOW_SURVEY, SHOW_LEARNING } from "./Motion";
 import { useLang } from "./Lang";
 import { oldSite } from "../portfolio";
 import { useSite } from "./Site";
@@ -81,7 +81,7 @@ const btnGhost = `${btn} bg-neutral-800 hover:bg-neutral-900 border-transparent 
 
 export default function Home() {
   const { t, years } = useLang();
-  const { profile, contacts, education, works, reports, survey, learning } = useSite();
+  const { profile, contacts, education, works, reports, survey, learning, certificates, activities } = useSite();
   return (
     <div className="relative overflow-clip">
       {lights}
@@ -138,7 +138,7 @@ export default function Home() {
             opacity: 0.9,
           }}
         />
-        <div className="px-4 py-20 max-w-5xl mx-auto relative z-40">
+        <div className="px-4 md:px-10 py-20 max-w-5xl mx-auto relative z-40">
           <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t("ประวัติการศึกษา")} />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 py-10">
             {education.map((e) => (
@@ -167,7 +167,7 @@ export default function Home() {
         <div className="mo-track">
           {[0, 1].map((half) => (
             <span key={half} className="!pr-0 flex">
-              {["ประวัติการศึกษา", "การสื่อสารและการนำเสนอ (IS2)", "เส้นทางการเรียนรู้", "ติดต่อ"].map((s) => <span key={s}>{t(s)} ✦</span>)}
+              {["ประวัติการศึกษา", "การสื่อสารและการนำเสนอ (IS2)", "ติดต่อ"].map((s) => <span key={s}>{t(s)} ✦</span>)}
             </span>
           ))}
         </div>
@@ -237,10 +237,37 @@ export default function Home() {
         </div>
       </div>}
 
-      {/* Learning route */}
-      <div id="learning" className="py-20 sm:py-32 scroll-mt-20">
+      {/* shown only once something has been added in the editor */}
+      {[["activities", "กิจกรรม", activities, IconPhoto], ["certificates", "เกียรติบัตร", certificates, IconCertificate]].map(([id, name, list, Icon]) => {
+        const pictures = list.filter((x) => x.image);
+        return list.length > 0 && (
+          <div key={id} id={id} className="py-20 scroll-mt-20">
+            <SectionHead icon={<Icon className="h-6 w-6 text-cyan-500" />} title={t(name)} />
+            <div className="max-w-7xl mx-auto px-4 md:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-10">
+              {list.map((x, i) => (
+                <div key={i} className="mo-card">
+                  <div className="h-full glass rounded-xl p-4">
+                    {x.image && (
+                      <Viewer swipe start={pictures.indexOf(x)} title={t(x.title)} titles={pictures.map((p) => t(p.title))} pages={pictures.map((p) => p.image)} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(x.title)}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={x.image} alt={t(x.title)} loading="lazy" className="w-full aspect-[4/3] object-contain rounded-lg bg-neutral-900" />
+                      </Viewer>
+                    )}
+                    <h3 className="text-lg font-semibold text-white pt-3">{t(x.title)}</h3>
+                    {x.date && <p className="text-xs text-neutral-500">{t(x.date)}</p>}
+                    {x.summary && <p className="text-sm text-neutral-400 mt-2">{t(x.summary)}</p>}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+
+      {/* Learning route: hidden, set SHOW_LEARNING in Motion.js to bring it back */}
+      {SHOW_LEARNING && <div id="learning" className="py-20 sm:py-32 scroll-mt-20">
         <SectionHead icon={<IconRoute className="h-6 w-6 text-cyan-500" />} title={t("เส้นทางการเรียนรู้")} sub={`${t("สิ่งที่สนใจ")}: ${t(learning.interests)}`} />
-        <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 py-12">
+        <div className="max-w-7xl mx-auto px-4 md:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 py-12">
           {learning.skills.map((s, i) => (
             <div key={s.name} className="mo-card flex flex-col"><div className={`flex-1 px-6 py-6 rounded-lg relative overflow-hidden ${i === 3 ? "bg-radial-[at_30%_0%] from-neutral-900 to-neutral-950" : "glass"}`}>
               {i === 3 && <span className="meteor top-0 block" />}
@@ -255,12 +282,12 @@ export default function Home() {
         <p className="text-center text-neutral-300 max-w-2xl mx-auto px-4">
           <span className="text-neutral-500">{t("เป้าหมาย")}: </span>{t(learning.goal)}
         </p>
-      </div>
+      </div>}
 
       {/* Contact */}
       <div id="contact" className="pb-32 scroll-mt-20">
         <SectionHead icon={<IconMail className="h-6 w-6 text-cyan-500" />} title={t("ติดต่อ")} />
-        <div className="max-w-3xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
+        <div className="max-w-4xl mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-3 gap-4 mt-10">
           {contacts.map((c) => {
             const body = (
               <>

@@ -19,10 +19,15 @@ const LABEL = {
   works: "ผลงานที่มีรูป", title: "หัวข้อ", kind: "ประเภท", summary: "คำอธิบาย", image: "รูป", ratio: "สัดส่วนรูป กว้าง/สูง (ตั้งเองตอนอัปโหลด)",
   reports: "รายงาน", pdf: "ไฟล์ PDF", docx: "ไฟล์ Word", pages: "รูปแต่ละหน้า (ใช้ตอนกดเปิดอ่าน)",
   survey: "แบบสอบถาม", note: "หมายเหตุ", items: "ข้อ", label: "หัวข้อ", mean: "ค่าเฉลี่ย",
-  learning: "เส้นทางการเรียนรู้", interests: "สิ่งที่สนใจ", skills: "ทักษะ", proof: "หลักฐาน", goal: "เป้าหมาย",
+  learning: "เส้นทางการเรียนรู้", certificates: "เกียรติบัตร", activities: "กิจกรรม", date: "วันที่หรือปี", interests: "สิ่งที่สนใจ", skills: "ทักษะ", proof: "หลักฐาน", goal: "เป้าหมาย",
 };
 const FILES = { image: "image/*", logo: "image/*", pages: "image/*", pdf: ".pdf", docx: ".docx" };
 const HIDDEN = new Set(["en"]);
+// shape of a new item for lists that start empty
+const TEMPLATE = {
+  certificates: { title: "", date: "", summary: "", image: "" },
+  activities: { title: "", date: "", summary: "", image: "" },
+};
 const thai = /[\u0E00-\u0E7F]/;
 
 const input = "w-full rounded-md border border-neutral-800 bg-neutral-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500";
@@ -212,7 +217,7 @@ function Field({ k, value, path, ctx, fileKey }) {
             </div>
           </div>
         ))}
-        <button type="button" onClick={() => set([...value, blank(value.at(-1) ?? "")])} className="flex items-center gap-1 text-sm text-indigo-300 hover:text-indigo-200">
+        <button type="button" onClick={() => set([...value, blank(value.at(-1) ?? TEMPLATE[k] ?? "")])} className="flex items-center gap-1 text-sm text-indigo-300 hover:text-indigo-200">
           <IconPlus className="size-4" /> เพิ่ม
         </button>
       </fieldset>
