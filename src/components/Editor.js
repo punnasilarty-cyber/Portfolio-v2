@@ -152,7 +152,7 @@ export default function Editor() {
 
   const setUp = (value, user, password) =>
     run("กำลังตั้งรหัส…", async () => {
-      if (password.length < 12) throw new Error("รหัสผ่านต้องยาวอย่างน้อย 12 ตัว");
+      // no minimum length, by the owner's choice; vault.txt is public, so a short password can be guessed offline
       const repo = await gh(value, "");
       if (!repo?.permissions?.push) throw new Error("token นี้ไม่มีสิทธิ์เขียน repo Portfolio-v2");
       await writeFile(value, VAULT, await textB64(await seal(value, user, password)), (await readFile(value, VAULT))?.sha);
@@ -307,7 +307,7 @@ function Login({ busy, status, onSignIn, onSetUp, onClose }) {
           </>
         )}
         {field("Username", "username", "text", "username")}
-        {field(first ? "ตั้ง Password (อย่างน้อย 12 ตัว)" : "Password", "password", "password", first ? "new-password" : "current-password")}
+        {field(first ? "ตั้ง Password" : "Password", "password", "password", first ? "new-password" : "current-password")}
         {first && field("พิมพ์ Password อีกครั้ง", "confirm", "password", "new-password")}
         <p role="status" className="min-h-5 text-sm text-indigo-300">{error || status}</p>
         <div className="flex gap-2">
