@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,78707,a=>{"use strict";var b=a.i(43476),c=a.i(71645),d=a.i(37895);a.s(["default",0,function(){return(0,c.useEffect)(()=>{location.replace((0,d.asset)("#edit"))},[]),(0,b.jsx)("p",{className:"p-24 text-center text-neutral-400",children:"กำลังเปิดหน้าต่างแก้ไข…"})}])}]);
