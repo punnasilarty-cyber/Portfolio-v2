@@ -74,3 +74,18 @@ export const learning = {
 // เกียรติบัตรและกิจกรรม: เพิ่มจากหน้าแก้ไขเว็บ (/edit/) หมวดที่ว่างจะไม่แสดงบนเว็บ
 export const certificates = [];
 export const activities = [];
+
+// หัวข้อต่าง ๆ บนหน้าเว็บ แก้จากหน้าต่างแก้ไขได้
+export const ui = {
+  heroLabel: "PORTFOLIO",
+  aboutTitle: "เกี่ยวกับฉัน",
+  educationTitle: "ประวัติการศึกษา",
+  worksTitle: "การสื่อสารและการนำเสนอ (IS2)",
+  worksSub: "โครงงานกลุ่ม: ปัญหาการเน่าเสียของสระน้ำโรงเรียนสุรวิทยาคาร",
+  activitiesTitle: "กิจกรรม",
+  certificatesTitle: "เกียรติบัตร",
+  contactTitle: "ติดต่อ",
+};
+
+// ส่วนที่เปิดหรือซ่อนได้
+export const show = { about: true, education: true, works: true, survey: false, learning: false };

@@ -14,7 +14,7 @@ export default function Footer() {
   const cols = [
     ["หน้า", [["หน้าแรก", asset()], ["ผลงาน", asset("#works")], ["ติดต่อ", asset("#contact")]]],
     ["ติดต่อ", contacts.map((c) => [c.name, c.href || asset("#contact")])],
-    ["เว็บเดิม", [["พอร์ตฉบับเต็ม", oldSite], ["แก้ไขเว็บ", asset("edit/")]]],
+    ["เว็บเดิม", [["พอร์ตฉบับเต็ม", oldSite], ["แก้ไขเว็บ", asset("#edit")]]],
   ];
   return (
     <div className="relative">

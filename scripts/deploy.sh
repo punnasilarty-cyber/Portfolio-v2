@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build for GitHub Pages and publish to gh-pages, keeping what the web editor saved there (site.json, uploads/).
+# Build for GitHub Pages and publish to gh-pages, keeping what the web editor saved there (site.json, uploads/, vault.txt).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 REPO=https://github.com/punnasilarty-cyber/Portfolio-v2.git
@@ -8,7 +8,7 @@ MSYS_NO_PATHCONV=1 BASE=/Portfolio-v2 npm run build
 tmp=$(mktemp -d)
 git clone -q --depth 1 -b gh-pages "$REPO" "$tmp/site"
 mkdir "$tmp/keep"
-for k in site.json uploads; do [ -e "$tmp/site/$k" ] && mv "$tmp/site/$k" "$tmp/keep/"; done
+for k in site.json uploads vault.txt; do [ -e "$tmp/site/$k" ] && mv "$tmp/site/$k" "$tmp/keep/"; done
 find "$tmp/site" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 cp -r out/. "$tmp/keep/." "$tmp/site/"
 touch "$tmp/site/.nojekyll"

@@ -2,6 +2,7 @@ import "./globals.css";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Motion from "../components/Motion";
+import Editor from "../components/Editor";
 import LangProvider from "../components/Lang";
 import SiteProvider from "../components/Site";
 
@@ -21,6 +22,7 @@ export default function RootLayout({ children }) {
           <div className="relative flex-1">{children}</div>
           <Footer />
           <Motion />
+          <Editor />
         </div>
         </LangProvider>
         </SiteProvider>

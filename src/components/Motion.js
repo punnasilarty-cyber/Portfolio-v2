@@ -2,19 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "./Lang";
+import { useSite } from "./Site";
 
 // The old site's everyday motion without GSAP: scroll effects are CSS (globals.css), this file does the rest.
 // As there, it plays even where the system asks for less motion; the footer checkbox stops it.
 const calm = () => !!document.documentElement.dataset.calm;
 
-/** the survey chart is hidden for now; true brings it back */
-export const SHOW_SURVEY = false;
-export const SHOW_LEARNING = false;
-
 export const SECTIONS = [
   ["top", "หน้าแรก"], ["education", "ประวัติการศึกษา"], ["works", "ผลงาน"],
   ["survey", "ผลแบบสอบถาม"], ["learning", "เส้นทางการเรียนรู้"], ["contact", "ติดต่อ"],
-].filter(([id]) => (SHOW_SURVEY || id !== "survey") && (SHOW_LEARNING || id !== "learning"));
+];
 
 /** id of the section being read: the last one whose top has passed the middle of the screen */
 export function useSection() {
@@ -38,13 +35,14 @@ export function useSection() {
 
 function Dots() {
   const { t } = useLang();
+  const { show } = useSite();
   const now = useSection();
   const [here, setHere] = useState(false);
   useEffect(() => setHere(!!document.getElementById("education")), []);
   if (!here) return null;
   return (
     <nav aria-label={t("ตำแหน่งในหน้า")} className="hidden md:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-1">
-      {SECTIONS.map(([id, name]) => (
+      {SECTIONS.filter(([id]) => show[id] ?? true).map(([id, name]) => (
         <a key={id} href={`#${id}`} aria-label={t(name)} aria-current={now === id ? "true" : undefined} className="group relative grid size-5 place-items-center">
           <span className={`rounded-full transition-all duration-300 ${now === id ? "h-4 w-2 bg-cyan-300" : "size-2 bg-neutral-600 group-hover:bg-neutral-300"}`} />
           <span className="pointer-events-none absolute right-6 whitespace-nowrap rounded bg-neutral-900 px-2 py-1 text-xs text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">{t(name)}</span>

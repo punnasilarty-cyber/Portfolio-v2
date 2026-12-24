@@ -1,10 +1,9 @@
 "use client";
 
-import { IconCertificate, IconSchool, IconPhoto, IconChartBar, IconRoute, IconMail, IconCheck, IconFileText, IconDownload } from "@tabler/icons-react";
+import { IconCertificate, IconSchool, IconPhoto, IconChartBar, IconRoute, IconMail, IconCheck, IconFileText, IconDownload, IconExternalLink } from "@tabler/icons-react";
 import Reveal from "./Reveal";
 import Viewer from "./Viewer";
 import CopyButton from "./CopyButton";
-import { SHOW_SURVEY, SHOW_LEARNING } from "./Motion";
 import { useLang } from "./Lang";
 import { oldSite } from "../portfolio";
 import { useSite } from "./Site";
@@ -79,9 +78,45 @@ const btn = "mo-btn group hover:-translate-y-0.5 active:scale-[0.98] cursor-poin
 const btnMain = `${btn} bg-secondary hover:bg-secondary/90 border-secondary shadow-[0px_1px_0px_0px_#FFFFFF60_inset]`;
 const btnGhost = `${btn} bg-neutral-800 hover:bg-neutral-900 border-transparent shadow-[0px_1px_0px_0px_#FFFFFF20_inset]`;
 
+/** date, place, my role, what I learned and a link: only what has been filled in */
+function Details({ item, skipDate }) {
+  const { t } = useLang();
+  const rows = [["วันที่", skipDate ? "" : item.date], ["สถานที่", item.place], ["บทบาทของฉัน", item.role], ["สิ่งที่ได้เรียนรู้", item.learned]].filter(([, v]) => v);
+  return (
+    <>
+      {rows.map(([k, v]) => (
+        <p key={k} className="text-sm text-neutral-400 mt-2 whitespace-pre-line"><span className="text-neutral-200">{t(k)}:</span> {t(v)}</p>
+      ))}
+      {item.link && (
+        <a href={item.link} target="_blank" rel="noreferrer noopener" className="relative z-10 mt-2 inline-flex items-center gap-1 text-sm text-cyan-300 hover:text-cyan-200">
+          {t("เปิดดู")} <IconExternalLink className="size-4" />
+        </a>
+      )}
+    </>
+  );
+}
+
+/** extra pictures of one item, opening the same gallery */
+function Thumbs({ item, all }) {
+  const { t } = useLang();
+  const more = item.more.filter(Boolean);
+  if (!more.length) return null;
+  return (
+    <div className="mt-3 flex flex-wrap gap-2">
+      {more.map((src, i) => (
+        <Viewer key={i} swipe start={all.findIndex((p) => p.src === src)} title={t(item.title)} titles={all.map((p) => t(p.title))} pages={all.map((p) => p.src)} className="relative z-10 cursor-zoom-in" label={`${t("เปิดรูป")} ${t(item.title)} ${i + 2}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt="" loading="lazy" className="size-16 rounded-md border border-neutral-800 object-cover" />
+        </Viewer>
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
   const { t, years } = useLang();
-  const { profile, contacts, education, works, reports, survey, learning, certificates, activities } = useSite();
+  const { profile, contacts, education, works, reports, survey, learning, certificates, activities, ui, show } = useSite();
+  const workPictures = works.flatMap((w) => [w.image, ...w.more].filter(Boolean).map((src) => ({ src, title: w.title })));
   return (
     <div className="relative overflow-clip">
       {lights}
@@ -89,7 +124,7 @@ export default function Home() {
       <div id="top" className="header flex flex-col relative overflow-clip">
         <div className="relative isolate overflow-clip pt-28 md:pt-40">
         <div className="mo-sink max-w-7xl mx-auto px-4 flex flex-col items-center justify-center">
-          <p className="text-cyan-300 text-2xl md:text-4xl font-bold tracking-[0.3em] pl-[0.3em] relative z-10">PORTFOLIO</p>
+          <p className="text-cyan-300 text-2xl md:text-4xl font-bold tracking-[0.3em] pl-[0.3em] relative z-10">{t(ui.heroLabel)}</p>
           <h1 className={`tracking-tight ${gradText} text-4xl md:text-6xl lg:text-8xl font-semibold max-w-6xl mx-auto text-center relative z-10 py-6`}>
             <span style={balance}>{profile.name.toUpperCase()}</span>
           </h1>
@@ -110,7 +145,7 @@ export default function Home() {
         </div>
 
         {/* About, in the tilted frame the original used for its hero */}
-        <div className="flex items-center justify-center relative p-2 md:p-20">
+        {show.about && <div className="flex items-center justify-center relative p-2 md:p-20">
           <div className="w-full relative" style={{ perspective: "1000px" }}>
             <div
               className="max-w-5xl z-40 mx-auto w-full border-4 border-neutral-900 p-2 bg-charcoal rounded-[30px] relative"
@@ -118,18 +153,18 @@ export default function Home() {
             >
               <BorderLight />
               <div className="glass rounded-[24px] p-6 md:p-12 space-y-4">
-                <h3 className="text-xl md:text-2xl font-bold text-white">{t("เกี่ยวกับฉัน")}</h3>
-                {profile.about.map((p) => (
-                  <p key={p} className="text-sm md:text-lg text-neutral-300 leading-relaxed">{t(p)}</p>
+                <h3 className="text-xl md:text-2xl font-bold text-white">{t(ui.aboutTitle)}</h3>
+                {profile.about.map((p, i) => (
+                  <p key={i} className="text-sm md:text-lg text-neutral-300 leading-relaxed">{t(p)}</p>
                 ))}
               </div>
             </div>
           </div>
-        </div>
+        </div>}
       </div>
 
       {/* Education */}
-      <div id="education" className="relative z-20 md:my-20 scroll-mt-20" style={{ "--top": "rgba(97,106,115,.12)", "--bottom": "transparent", "--conic-size": "600px" }}>
+      {show.education && <div id="education" className="relative z-20 md:my-20 scroll-mt-20" style={{ "--top": "rgba(97,106,115,.12)", "--bottom": "transparent", "--conic-size": "600px" }}>
         <div
           className="w-full h-[var(--conic-size)] mb-[calc(-1*var(--conic-size))] pointer-events-none select-none relative z-0 after:content-[''] after:absolute after:inset-0 after:bg-linear-to-b after:from-transparent after:to-[var(--charcoal)]"
           style={{
@@ -139,94 +174,96 @@ export default function Home() {
           }}
         />
         <div className="px-4 md:px-10 py-20 max-w-5xl mx-auto relative z-40">
-          <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t("ประวัติการศึกษา")} />
+          <SectionHead icon={<IconSchool className="h-6 w-6 text-cyan-500" />} title={t(ui.educationTitle)} />
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 py-10">
-            {education.map((e) => (
-              <div key={e.level} className="mo-card flex flex-col"><div className={`flex-1 p-6 md:p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
+            {education.map((e, n) => (
+              <div key={n} className="mo-card flex flex-col"><div className={`flex-1 p-6 md:p-8 rounded-xl glass flex flex-col ${e.current ? "ring-1 ring-cyan-500/40" : ""}`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-lg font-bold text-yellow-400">{t(e.level)}</h3>
                   {e.current && <span className="text-xs rounded-full px-3 py-1 bg-green-700 text-white">{t("ปัจจุบัน")}</span>}
                 </div>
                 <p className="text-sm text-neutral-400">{years(e.period)}</p>
-                <span className="mx-auto mt-6 grid h-40 w-40 place-items-center overflow-hidden rounded-full border-2 border-yellow-400 bg-white shadow-[0_0_24px_rgba(250,204,21,0.35)]">
+                {e.logo && <span className="mx-auto mt-6 grid h-40 w-40 place-items-center overflow-hidden rounded-full border-2 border-yellow-400 bg-white shadow-[0_0_24px_rgba(250,204,21,0.35)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={e.logo} alt={`${t("ตรา")} ${t(e.school)}`} className="h-[7.5rem] w-[7.5rem] object-contain" loading="lazy" />
-                </span>
+                </span>}
                 <a href={e.website} target="_blank" rel="noreferrer noopener" className="mt-5 text-2xl font-bold text-center text-white text-balance hover:text-yellow-200">{t(e.school)}</a>
                 {e.program && <p className="text-sm text-center text-neutral-300 mt-2">{t(e.program)}</p>}
                 {e.why && <p className="text-sm text-center text-neutral-400 mt-1">{t("เหตุผลที่เลือก")}: {t(e.why)}</p>}
-                <p className="text-sm text-center text-neutral-300 mt-auto pt-5">“{e.motto}”</p>
+                <p className="text-sm text-center text-neutral-300 mt-auto pt-5">{e.motto && `“${t(e.motto)}”`}</p>
               </div></div>
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* decoration only: the same names are headings below */}
       <div aria-hidden="true" className="mo-band text-2xl md:text-4xl font-bold text-neutral-700">
         <div className="mo-track">
           {[0, 1].map((half) => (
             <span key={half} className="!pr-0 flex">
-              {["ประวัติการศึกษา", "การสื่อสารและการนำเสนอ (IS2)", "ติดต่อ"].map((s) => <span key={s}>{t(s)} ✦</span>)}
+              {[ui.educationTitle, ui.worksTitle, ui.contactTitle].map((s, i) => <span key={i}>{t(s)} ✦</span>)}
             </span>
           ))}
         </div>
       </div>
 
       {/* Works */}
-      <div id="works" className="w-full relative h-full pt-20 md:pt-40 scroll-mt-20" style={{ background: "var(--charcoal)" }}>
+      {show.works && <div id="works" className="w-full relative h-full pt-20 md:pt-40 scroll-mt-20" style={{ background: "var(--charcoal)" }}>
         <div className="px-6">
           <SectionHead
             icon={<IconPhoto className="h-6 w-6 text-cyan-500" />}
-            title={t("การสื่อสารและการนำเสนอ (IS2)")}
-            sub={t("โครงงานกลุ่ม: ปัญหาการเน่าเสียของสระน้ำโรงเรียนสุรวิทยาคาร")}
+            title={t(ui.worksTitle)}
+            sub={t(ui.worksSub)}
           />
         </div>
         <div className="max-w-7xl mx-auto p-6 md:p-10">
           {works.map((w, i) => (
-            <div key={w.title} className="my-10 lg:my-32 relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <div key={i} className="my-10 lg:my-32 relative grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
               <Reveal from={250} className={i % 2 ? "lg:order-2" : ""}>
                 <IconPhoto className="h-8 w-8 text-secondary" />
                 <p className="mt-2 text-sm text-neutral-500">{t(w.kind)}</p>
                 <h3 className="mt-1 font-bold text-2xl lg:text-3xl text-white">{t(w.title)}</h3>
-                <p className="text-base text-neutral-400 max-w-sm mt-3">{t(w.summary)}</p>
+                <p className="text-base text-neutral-400 max-w-sm mt-3 whitespace-pre-line">{t(w.summary)}</p>
+                <Details item={w} />
               </Reveal>
               <Reveal from={-200} className="col-span-1 lg:col-span-2">
-                <Viewer swipe start={i} title={t(w.title)} titles={works.map((x) => t(x.title))} pages={works.map((x) => x.image)} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(w.title)}`}>
+                {w.image && <Viewer swipe start={workPictures.findIndex((p) => p.src === w.image)} title={t(w.title)} titles={workPictures.map((p) => t(p.title))} pages={workPictures.map((p) => p.src)} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(w.title)}`}>
                   <Shot src={w.image} alt={t(w.title)} ratio={w.ratio} />
-                </Viewer>
+                </Viewer>}
+                <Thumbs item={w} all={workPictures} />
               </Reveal>
             </div>
           ))}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-10">
-            {reports.map((r) => (
-              <div key={r.title} className="mo-card"><div className="h-full p-6 rounded-xl glass">
+            {reports.map((r, i) => (
+              <div key={i} className="mo-card"><div className="h-full p-6 rounded-xl glass">
                 <IconFileText className="h-6 w-6 text-cyan-500" />
                 <h3 className="text-lg font-semibold text-white pt-3">{t(r.title)}</h3>
                 <p className="text-sm text-neutral-400">{t(r.summary)}</p>
                 <div className="flex flex-wrap gap-3 mt-4">
-                  <Viewer title={t(r.title)} pages={r.pages} downloads={[["PDF", r.pdf], ["Word", r.docx]]} className={btnMain} />
-                  <a className={btnGhost} href={r.pdf} download>PDF <IconDownload className="h-4 w-4" /></a>
-                  <a className={btnGhost} href={r.docx} download>Word <IconDownload className="h-4 w-4" /></a>
+                  {r.pages.length > 0 && <Viewer title={t(r.title)} pages={r.pages} downloads={[["PDF", r.pdf], ["Word", r.docx]].filter(([, href]) => href)} className={btnMain} />}
+                  {r.pdf && <a className={btnGhost} href={r.pdf} download>PDF <IconDownload className="h-4 w-4" /></a>}
+                  {r.docx && <a className={btnGhost} href={r.docx} download>Word <IconDownload className="h-4 w-4" /></a>}
                 </div>
               </div></div>
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Survey: hidden for now, set SHOW_SURVEY in Motion.js to bring it back */}
-      {SHOW_SURVEY && <div id="survey" className="relative py-20 scroll-mt-20">
+      {show.survey && <div id="survey" className="relative py-20 scroll-mt-20">
         {lights}
         <div className="max-w-3xl mx-auto px-4">
           <SectionHead icon={<IconChartBar className="h-6 w-6 text-cyan-500" />} title={t(survey.title)} sub={t(survey.note)} />
           <div className="glass rounded-xl p-6 md:p-10 mt-10 space-y-5">
-            {survey.items.map((s) => (
-              <div key={s.label}>
+            {survey.items.map((s, i) => (
+              <div key={i}>
                 <div className="flex justify-between text-sm">
                   <span className="text-neutral-300">{t(s.label)}</span>
-                  <span className="text-white font-bold tabular-nums">{s.mean.toFixed(2)}</span>
+                  <span className="text-white font-bold tabular-nums">{Number(s.mean).toFixed(2)}</span>
                 </div>
                 <div className="h-2 mt-2 rounded-full bg-neutral-800 overflow-hidden">
                   <div className="h-full rounded-full bg-linear-to-r from-cyan-700 to-cyan-400" style={{ width: `${(s.mean / 5) * 100}%` }} />
@@ -238,8 +275,8 @@ export default function Home() {
       </div>}
 
       {/* shown only once something has been added in the editor */}
-      {[["activities", "กิจกรรม", activities, IconPhoto], ["certificates", "เกียรติบัตร", certificates, IconCertificate]].map(([id, name, list, Icon]) => {
-        const pictures = list.filter((x) => x.image);
+      {[["activities", ui.activitiesTitle, activities, IconPhoto], ["certificates", ui.certificatesTitle, certificates, IconCertificate]].map(([id, name, list, Icon]) => {
+        const pictures = list.flatMap((x) => [x.image, ...x.more].filter(Boolean).map((src) => ({ src, title: x.title })));
         return list.length > 0 && (
           <div key={id} id={id} className="py-20 scroll-mt-20">
             <SectionHead icon={<Icon className="h-6 w-6 text-cyan-500" />} title={t(name)} />
@@ -248,14 +285,16 @@ export default function Home() {
                 <div key={i} className="mo-card">
                   <div className="h-full glass rounded-xl p-4">
                     {x.image && (
-                      <Viewer swipe start={pictures.indexOf(x)} title={t(x.title)} titles={pictures.map((p) => t(p.title))} pages={pictures.map((p) => p.image)} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(x.title)}`}>
+                      <Viewer swipe start={pictures.findIndex((p) => p.src === x.image)} title={t(x.title)} titles={pictures.map((p) => t(p.title))} pages={pictures.map((p) => p.src)} className="block w-full cursor-zoom-in" label={`${t("เปิดรูป")} ${t(x.title)}`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={x.image} alt={t(x.title)} loading="lazy" className="w-full aspect-[4/3] object-contain rounded-lg bg-neutral-900" />
                       </Viewer>
                     )}
                     <h3 className="text-lg font-semibold text-white pt-3">{t(x.title)}</h3>
                     {x.date && <p className="text-xs text-neutral-500">{t(x.date)}</p>}
-                    {x.summary && <p className="text-sm text-neutral-400 mt-2">{t(x.summary)}</p>}
+                    {x.summary && <p className="text-sm text-neutral-400 mt-2 whitespace-pre-line">{t(x.summary)}</p>}
+                    <Details item={x} skipDate />
+                    <Thumbs item={x} all={pictures} />
                   </div>
                 </div>
               ))}
@@ -265,11 +304,11 @@ export default function Home() {
       })}
 
       {/* Learning route: hidden, set SHOW_LEARNING in Motion.js to bring it back */}
-      {SHOW_LEARNING && <div id="learning" className="py-20 sm:py-32 scroll-mt-20">
+      {show.learning && <div id="learning" className="py-20 sm:py-32 scroll-mt-20">
         <SectionHead icon={<IconRoute className="h-6 w-6 text-cyan-500" />} title={t("เส้นทางการเรียนรู้")} sub={`${t("สิ่งที่สนใจ")}: ${t(learning.interests)}`} />
         <div className="max-w-7xl mx-auto px-4 md:px-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 py-12">
           {learning.skills.map((s, i) => (
-            <div key={s.name} className="mo-card flex flex-col"><div className={`flex-1 px-6 py-6 rounded-lg relative overflow-hidden ${i === 3 ? "bg-radial-[at_30%_0%] from-neutral-900 to-neutral-950" : "glass"}`}>
+            <div key={i} className="mo-card flex flex-col"><div className={`flex-1 px-6 py-6 rounded-lg relative overflow-hidden ${i === 3 ? "bg-radial-[at_30%_0%] from-neutral-900 to-neutral-950" : "glass"}`}>
               {i === 3 && <span className="meteor top-0 block" />}
               <h3 className="text-lg font-semibold text-white">{t(s.name)}</h3>
               <div className="flex gap-2 items-start mt-4">
@@ -286,9 +325,9 @@ export default function Home() {
 
       {/* Contact */}
       <div id="contact" className="pb-32 scroll-mt-20">
-        <SectionHead icon={<IconMail className="h-6 w-6 text-cyan-500" />} title={t("ติดต่อ")} />
+        <SectionHead icon={<IconMail className="h-6 w-6 text-cyan-500" />} title={t(ui.contactTitle)} />
         <div className="max-w-4xl mx-auto px-4 md:px-10 grid grid-cols-1 lg:grid-cols-3 gap-4 mt-10">
-          {contacts.map((c) => {
+          {contacts.map((c, i) => {
             const body = (
               <>
                 <p className="text-xs text-neutral-500">{t(c.name)}</p>
@@ -297,7 +336,7 @@ export default function Home() {
             );
             const copyable = c.value.includes("@") || c.name === "Discord";
             return (
-              <div key={c.name} className="glass rounded-xl p-5 flex flex-col items-start">
+              <div key={i} className="glass rounded-xl p-5 flex flex-col items-start">
                 {c.href ? (
                   <a href={c.href} target="_blank" rel="noreferrer noopener" className="relative z-10 block w-full hover:underline underline-offset-4">{body}</a>
                 ) : (
